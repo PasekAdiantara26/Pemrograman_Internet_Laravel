@@ -3,47 +3,50 @@
 namespace App\Http\Controllers;
 
 use App\Models\Mahasiswa;
+use App\Models\Prodi;
 use Illuminate\Http\Request;
 
 class MahasiswaController extends Controller
 {
     public function index()
     {
-        $mahasiswa = Mahasiswa::orderBy('id', 'desc')->get();
-        return view('mahasiswa.index', compact('mahasiswa'));
+        $mahasiswas = Mahasiswa::with('prodi')->get();
+        return view('mahasiswa.index', compact('mahasiswas'));
     }
 
     public function create()
     {
-        return view('mahasiswa.create');
+        $prodis = Prodi::all();
+        return view('mahasiswa.create', compact('prodis'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'nim' => 'required|unique:mahasiswas,nim|min:4',
+            'nim' => 'required|unique:mahasiswas',
             'nama' => 'required',
-            'prodi' => 'required'
+            'ide_prodi' => 'required|exists:prodis,id',
         ]);
 
-        Mahasiswa::create($request->only('nim','nama','prodi'));
-        return redirect()->route('mahasiswa.index')->with('success', 'Mahasiswa berhasil disimpan.');
+        Mahasiswa::create($request->all());
+        return redirect()->route('mahasiswa.index')->with('success', 'Mahasiswa berhasil ditambahkan.');
     }
 
     public function edit(Mahasiswa $mahasiswa)
     {
-        return view('mahasiswa.edit', compact('mahasiswa'));
+        $prodis = Prodi::all();
+        return view('mahasiswa.edit', compact('mahasiswa', 'prodis'));
     }
 
     public function update(Request $request, Mahasiswa $mahasiswa)
     {
         $request->validate([
-            'nim' => 'required|min:4|unique:mahasiswas,nim,' . $mahasiswa->id,
+            'nim' => 'required',
             'nama' => 'required',
-            'prodi' => 'required'
+            'ide_prodi' => 'required|exists:prodis,id',
         ]);
 
-        $mahasiswa->update($request->only('nim','nama','prodi'));
+        $mahasiswa->update($request->all());
         return redirect()->route('mahasiswa.index')->with('success', 'Data mahasiswa berhasil diperbarui.');
     }
 

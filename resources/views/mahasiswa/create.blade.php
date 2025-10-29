@@ -27,7 +27,7 @@
             font-weight: bold;
             margin-top: 10px;
         }
-        input {
+        input, select {
             width: 100%;
             padding: 8px;
             margin-top: 4px;
@@ -47,6 +47,10 @@
         }
         .btn-back {
             background-color: #6c757d;
+            text-decoration: none;
+            padding: 8px 16px;
+            display: inline-block;
+            border-radius: 4px;
         }
         ul {
             color: red;
@@ -67,13 +71,20 @@
     <form method="POST" action="{{ route('mahasiswa.store') }}">
         @csrf
         <label>NIM</label>
-        <input type="number" name="nim" value="{{ old('nim') }}">
+        <input type="text" name="nim" value="{{ old('nim') }}" required>
 
-        <label>Nama</label>
-        <input type="text" name="nama" value="{{ old('nama') }}">
+        <label>Nama Mahasiswa</label>
+        <input type="text" name="nama" value="{{ old('nama') }}" required>
 
         <label>Program Studi</label>
-        <input type="text" name="prodi" value="{{ old('prodi') }}">
+        <select name="ide_prodi" required>
+            <option value="">-- Pilih Program Studi --</option>
+            @foreach($prodis as $p)
+                <option value="{{ $p->id }}" {{ old('ide_prodi') == $p->id ? 'selected' : '' }}>
+                    {{ $p->nama }}
+                </option>
+            @endforeach
+        </select>
 
         <button type="submit" class="btn btn-save">Simpan</button>
         <a href="{{ route('mahasiswa.index') }}" class="btn btn-back">Kembali</a>

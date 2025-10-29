@@ -81,12 +81,12 @@
             <th>Program Studi</th>
             <th>Aksi</th>
         </tr>
-        @forelse($mahasiswa as $index => $m)
+        @forelse($mahasiswas as $index => $m)
         <tr>
             <td>{{ $index + 1 }}</td>
             <td>{{ $m->nim }}</td>
             <td>{{ $m->nama }}</td>
-            <td>{{ $m->prodi }}</td>
+            <td>{{ $m->prodi->nama }}</td>
             <td>
                 <a href="{{ route('mahasiswa.edit', $m->id) }}" class="btn-edit">Edit</a>
                 <form action="{{ route('mahasiswa.destroy', $m->id) }}" method="POST" style="display:inline;">

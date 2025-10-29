@@ -9,5 +9,12 @@ class Mahasiswa extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['nim', 'nama', 'prodi'];
+    // kolom yang boleh diisi
+    protected $fillable = ['nim', 'nama', 'ide_prodi'];
+
+    // relasi ke tabel prodi (banyak mahasiswa punya satu prodi)
+    public function prodi()
+    {
+        return $this->belongsTo(Prodi::class, 'ide_prodi');
+    }
 }
